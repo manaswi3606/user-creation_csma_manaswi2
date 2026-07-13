@@ -1,10 +1,9 @@
 const mongoose = require("mongoose");
-
+const dns=require("dns")
+dns.setServers(["8.8.8.8","8.8.4.4"])
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(
-      process.env.MONGO_URI || "mongodb://localhost:27017/userProfileDB"
-    );
+    const conn = await mongoose.connect(process.env.MONGO_URI || "mongodb+srv://manaswikothapalli36_db_user:Manu@2006@cluster0.fskaeow.mongodb.net/manaswi");
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`Error connecting to MongoDB: ${error.message}`);
